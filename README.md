@@ -5,9 +5,9 @@
 npx create-nx-workspace@latest cqrs-kafka-nestjs
 ```
 ```bash
-
+cd cqrs-kafka-nestjs
 ```
 ```bash
-
+npm i -D @nx/nest
 ```
 ---
