@@ -251,6 +251,11 @@ async function bootstrap() {
 bootstrap();
 ```
 
+#### project run 
+```bash
+npx nx serve product-service
+```
+
 #### ``
 ```ts
 
