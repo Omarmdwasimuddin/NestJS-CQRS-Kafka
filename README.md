@@ -61,7 +61,8 @@ code .
 ```
 ---
 
-#### folder banaw product-service/src/commands/create-product.command.ts
+#### File-folder banaw---> product-service/src/commands/create-product.command.ts
+#### File-folder banaw---> product-service/src/commands/create-product.handler.ts
 ```bash
 
 ```
