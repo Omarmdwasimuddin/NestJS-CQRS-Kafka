@@ -56,4 +56,7 @@ services:
 ```bash
 docker compose up -d
 ```
+```bash
+code .
+```
 ---
