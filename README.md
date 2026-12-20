@@ -52,4 +52,8 @@ services:
       CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
 ```
 > code ta powershell e paste kore daw ar Ctrl+s and Ctrl+x chapo
+
+```bash
+docker compose up -d
+```
 ---
