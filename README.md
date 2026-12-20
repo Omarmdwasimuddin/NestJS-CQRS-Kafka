@@ -60,3 +60,9 @@ docker compose up -d
 code .
 ```
 ---
+
+#### folder banaw product-service/src/commands/create-product.command.ts
+```bash
+
+```
+---
