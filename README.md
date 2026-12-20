@@ -16,4 +16,10 @@ npx nx g @nx/nest:app product-service
 ```bash
 npm i @nestjs/cqrs @nestjs/microservices kafkajs
 ```
+```bash
+wsl -d Ubuntu
+```
+```bash
+nano docker-compose.yml
+```
 ---
