@@ -68,7 +68,26 @@ code .
 #### File banaw---> product-service/src/app/product.consumer.ts
 #### File banaw---> product-service/src/app/product.controller.ts
 #### File banaw---> product-service/src/app/product.store.ts
-```bash
+
+#### `product.store.ts`
+```ts
+export const writeDb = [];
+export const readDb = [];
+```
+
+#### `create-product.command.ts`
+```ts
+export class CreateProductCommand {
+    constructor(
+        public readonly name: string,
+    ) {}
+}
+```
+
+#### ``
+```ts
 
 ```
+
+
 ---
