@@ -13,4 +13,7 @@ npm i -D @nx/nest
 ```bash
 npx nx g @nx/nest:app product-service
 ```
+```bash
+npm i @nestjs/cqrs @nestjs/microservices kafkajs
+```
 ---
