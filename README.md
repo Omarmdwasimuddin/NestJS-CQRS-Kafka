@@ -11,8 +11,7 @@
 5. [Folder Structure](#৫-folder-structure)
 6. [Code](#৬-code)
 7. [Run ও Test](#৭-run-ও-test)
-8. [অতিরিক্ত: PATCH দিয়ে Update](#৮-অতিরিক্ত-patch-দিয়ে-update)
-9. [সাধারণ সমস্যা](#৯-সাধারণ-সমস্যা)
+8. [সাধারণ সমস্যা](#৮-সাধারণ-সমস্যা)
 
 ---
 
@@ -330,75 +329,10 @@ npx nx serve product-service
 
 ---
 
-## ৮. অতিরিক্ত: PATCH দিয়ে Update
-
-`@Patch()` route না থাকলে `Cannot PATCH /products` (404) আসে। Update যোগ করতে:
-
-**`commands/update-product.command.ts`**
-
-```ts
-export class UpdateProductCommand {
-  constructor(
-    public readonly id: number,
-    public readonly name: string,
-  ) {}
-}
-```
-
-**`commands/update-product.handler.ts`**
-
-```ts
-import { NotFoundException } from '@nestjs/common';
-import { CommandHandler, ICommandHandler } from '@nestjs/cqrs';
-import { UpdateProductCommand } from './update-product.command';
-import { writeDb } from '../product.store';
-
-@CommandHandler(UpdateProductCommand)
-export class UpdateProductHandler implements ICommandHandler<UpdateProductCommand> {
-  async execute({ id, name }: UpdateProductCommand) {
-    const product = writeDb.find((p) => p.id === id);
-    if (!product) throw new NotFoundException(`Product ${id} not found`);
-    product.name = name;
-    return product;
-  }
-}
-```
-
-**`product.controller.ts`-এ যোগ করুন** (`Patch`, `Param`, `ParseIntPipe`, `UpdateProductCommand` import করুন)
-
-```ts
-@Patch(':id')
-async update(
-  @Param('id', ParseIntPipe) id: number,
-  @Body() body: { name: string },
-) {
-  const product = await this.commandBus.execute(
-    new UpdateProductCommand(id, body.name),
-  );
-  this.kafkaClient.emit('product_updated', product);
-  return { message: 'Product updated!', product };
-}
-```
-
-**`product.consumer.ts`-এ যোগ করুন**
-
-```ts
-@EventPattern('product_updated')
-handleProductUpdated(@Payload() data: Product) {
-  const index = readDb.findIndex((p) => p.id === data.id);
-  if (index !== -1) readDb[index] = data;
-}
-```
-
-শেষে `app.module.ts`-এর `providers`-এ `UpdateProductHandler` যোগ করুন। Request পাঠাতে হবে `PATCH /products/<id>` ঠিকানায়।
-
----
-
-## ৯. সাধারণ সমস্যা
+## ৮. সাধারণ সমস্যা
 
 | সমস্যা | কী দেখবেন |
 |---|---|
 | Kafka connection error | `docker compose ps` দিয়ে container চলছে কিনা |
-| `Cannot PATCH /products` | `@Patch(':id')` আছে কিনা, URL-এ `id` দিয়েছেন কিনা |
 | Restart-এর পর data নেই | স্বাভাবিক, store in-memory array |
 | Unknown topic error | topic auto-create বন্ধ থাকলে manually বানান |
