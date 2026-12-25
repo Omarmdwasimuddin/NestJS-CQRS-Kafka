@@ -255,10 +255,11 @@ bootstrap();
 ```bash
 npx nx serve product-service
 ```
+> for POST method
 <img width="1552" height="752" alt="image" src="https://github.com/user-attachments/assets/2d808ace-121c-4fd3-9ab6-8cc08ff3b122" />
 
-#### ``
-```ts
+> for GET method
+<img width="1554" height="752" alt="image" src="https://github.com/user-attachments/assets/129f2db2-e214-4699-bb55-7cefc53950a2" />
 
-```
+
 ---
