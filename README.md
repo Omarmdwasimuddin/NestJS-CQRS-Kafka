@@ -255,6 +255,7 @@ bootstrap();
 ```bash
 npx nx serve product-service
 ```
+<img width="1552" height="752" alt="image" src="https://github.com/user-attachments/assets/2d808ace-121c-4fd3-9ab6-8cc08ff3b122" />
 
 #### ``
 ```ts
